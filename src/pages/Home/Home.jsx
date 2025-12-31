@@ -1,5 +1,6 @@
 import { Briefcase, Search, Users, CheckCircle } from "lucide-react";
 import Reveal from "../../components/common/Reveal";
+import JobList from "../../components/Jobs/JobList";
 export default function Home() {
     return (
         <div className="bg-gray-50">
@@ -53,19 +54,41 @@ export default function Home() {
 
 
             {/* FEATURE */}
-            <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-10">
-                <Reveal delay={0}>
-                    <Feature title="Ứng tuyển nhanh" desc="Chỉ vài cú click để gửi CV đến nhà tuyển dụng." />
-                </Reveal>
+            {/* FEATURE */}
+            <section className="bg-white">
+                <div className="max-w-7xl mx-auto px-6 py-20">
+                    <Reveal>
+                        <h2 className="text-3xl font-bold text-center text-gray-800">
+                            Vì sao nên chọn nền tảng của chúng tôi?
+                        </h2>
+                    </Reveal>
 
-                <Reveal delay={150}>
-                    <Feature title="Doanh nghiệp uy tín" desc="Hợp tác cùng các công ty lớn trong và ngoài nước." />
-                </Reveal>
+                    <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-10">
+                        <Reveal delay={0}>
+                            <Feature
+                                title="Ứng tuyển nhanh"
+                                desc="Chỉ vài cú click để gửi CV đến nhà tuyển dụng."
+                            />
+                        </Reveal>
 
-                <Reveal delay={300}>
-                    <Feature title="Quản lý hồ sơ thông minh" desc="Theo dõi trạng thái ứng tuyển dễ dàng." />
-                </Reveal>
-            </div>
+                        <Reveal delay={150}>
+                            <Feature
+                                title="Doanh nghiệp uy tín"
+                                desc="Hợp tác cùng các công ty lớn trong và ngoài nước."
+                            />
+                        </Reveal>
+
+                        <Reveal delay={300}>
+                            <Feature
+                                title="Quản lý hồ sơ thông minh"
+                                desc="Theo dõi trạng thái ứng tuyển dễ dàng."
+                            />
+                        </Reveal>
+                    </div>
+                </div>
+            </section>
+            <JobList/>
+
 
 
             {/* CTA */}

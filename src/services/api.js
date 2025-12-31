@@ -1,22 +1,29 @@
 // services/api.js
 import axios from "axios";
 import { useAuthStore } from "../store/auth.store";
-import { refreshTokenApi } from "./auth.service";
+import { refreshTokenApi } from "./authApi";
 
 const api = axios.create({
-  baseURL: "/api",
+  baseURL: "/api", // proxy Vite
 });
 
-// Gắn access token vào request
+// Gắn token vào request trừ auth
 api.interceptors.request.use((config) => {
   const { accessToken } = useAuthStore.getState();
-  if (accessToken) {
+
+  if (
+    accessToken &&
+    !config.url.includes("/auth/login") &&
+    !config.url.includes("/auth/refresh")
+  ) {
     config.headers.Authorization = `Bearer ${accessToken}`;
   }
+
+
   return config;
 });
 
-// Tự refresh khi 401
+// Tự refresh token khi 401
 api.interceptors.response.use(
   (res) => res,
   async (error) => {
@@ -33,8 +40,7 @@ api.interceptors.response.use(
 
         updateAccessToken(newAccessToken);
 
-        originalRequest.headers.Authorization =
-          `Bearer ${newAccessToken}`;
+        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
 
         return api(originalRequest);
       } catch (err) {

@@ -1,24 +1,32 @@
-// store/auth.store.js
 import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
 
-export const useAuthStore = create((set) => ({
-  accessToken: localStorage.getItem("accessToken"),
-  refreshToken: localStorage.getItem("refreshToken"),
-  user: null,
+export const useAuthStore = create(
+  persist(
+    (set, get) => ({
+      accessToken: null,
+      refreshToken: null,
+      user: null,
 
-  setAuth: ({ accessToken, refreshToken, user }) => {
-    localStorage.setItem("accessToken", accessToken);
-    localStorage.setItem("refreshToken", refreshToken);
-    set({ accessToken, refreshToken, user });
-  },
+      setAuth: ({ accessToken, refreshToken, user }) =>
+        set({ accessToken, refreshToken, user }),
 
-  updateAccessToken: (accessToken) => {
-    localStorage.setItem("accessToken", accessToken);
-    set({ accessToken });
-  },
+      updateAccessToken: (accessToken) =>
+        set({ accessToken }),
 
-  logout: () => {
-    localStorage.clear();
-    set({ accessToken: null, refreshToken: null, user: null });
-  },
-}));
+      logout: () =>
+        set({ accessToken: null, refreshToken: null, user: null }),
+
+      isAuthenticated: () => !!get().accessToken,
+    }),
+    {
+      name: "auth-storage",
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({
+        accessToken: state.accessToken,
+        refreshToken: state.refreshToken,
+        user: state.user,
+      }),
+    }
+  )
+);

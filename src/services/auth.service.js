@@ -1,14 +1,13 @@
-import api from "./api";
+import { loginApi, refreshTokenApi as refreshApi } from "./authApi";
 
-export const login = (payload) => {
-  return api.post("/auth/login", payload);
-};
-export const refreshTokenApi = (refreshToken) => {
-  return api.post("/auth/refresh-token", {
-    refreshToken,
-  });
+// LOGIN
+export const login = async (data) => {
+  const res = await loginApi(data);
+  return res.data;
 };
 
-export const logout = () => {
-  localStorage.clear();
+// REFRESH TOKEN
+export const refreshToken = async (refreshToken) => {
+  const res = await refreshApi(refreshToken);
+  return res.data;
 };
