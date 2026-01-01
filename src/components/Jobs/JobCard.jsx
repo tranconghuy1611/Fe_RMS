@@ -1,6 +1,8 @@
 import { MapPin, Briefcase } from "lucide-react";
-
+import { useNavigate } from "react-router-dom";
 export default function JobCard({ job }) {
+  const navigate = useNavigate();
+
   return (
     <div className="bg-white rounded-2xl shadow-md p-6 hover:shadow-lg transition">
       <h3 className="text-xl font-semibold text-gray-800">
@@ -20,9 +22,13 @@ export default function JobCard({ job }) {
         </span>
       </div>
 
-      <button className="mt-6 w-full bg-indigo-600 text-white py-2.5 rounded-xl hover:bg-indigo-700">
+      <button
+        onClick={() => navigate(`/apply/${job.id}`)}
+        className="mt-6 w-full bg-indigo-600 text-white py-2.5 rounded-xl hover:bg-indigo-700"
+      >
         Ứng tuyển ngay
       </button>
+
     </div>
   );
 }

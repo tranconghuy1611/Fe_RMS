@@ -14,7 +14,8 @@ api.interceptors.request.use((config) => {
   if (
     accessToken &&
     !config.url.includes("/auth/login") &&
-    !config.url.includes("/auth/refresh")
+    !config.url.includes("/auth/refresh") &&
+    !config.url.includes("/candidates")
   ) {
     config.headers.Authorization = `Bearer ${accessToken}`;
   }

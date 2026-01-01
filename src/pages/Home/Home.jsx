@@ -87,7 +87,10 @@ export default function Home() {
                     </div>
                 </div>
             </section>
-            <JobList/>
+            <Reveal>
+                 <JobList/>
+            </Reveal>
+           
 
 
 
