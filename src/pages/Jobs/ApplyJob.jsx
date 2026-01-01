@@ -39,6 +39,7 @@ export default function ApplyJob() {
             formData.append("cvFile", cvFile); // ✅ SỬA Ở ĐÂY
 
             const res = await uploadCandidate(formData);
+            console.log("UPLOAD CANDIDATE RESPONSE:", res);
             const candidateId = res.data.data.id;
 
             if (!candidateId) {

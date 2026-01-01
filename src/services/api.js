@@ -11,18 +11,26 @@ const api = axios.create({
 api.interceptors.request.use((config) => {
   const { accessToken } = useAuthStore.getState();
 
-  if (
-    accessToken &&
-    !config.url.includes("/auth/login") &&
-    !config.url.includes("/auth/refresh") &&
-    !config.url.includes("/candidates")
-  ) {
+  const publicEndpoints = [
+    "/auth/login",
+    "/auth/refresh",
+    "/candidates", // upload CV public
+    "/jobs",       // GET jobs public
+  ];
+
+  const isPublic = publicEndpoints.some(
+    (url) =>
+      config.url === url ||
+      config.url?.startsWith(url + "?")
+  );
+
+  if (accessToken && !isPublic) {
     config.headers.Authorization = `Bearer ${accessToken}`;
   }
 
-
   return config;
 });
+
 
 // Tự refresh token khi 401
 api.interceptors.response.use(
